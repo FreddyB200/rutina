@@ -3,7 +3,7 @@ function periodData(docs,d,n){const rows=[];for(let i=n-1;i>=0;i--){const dd=add
 async function vAnal(d){
   const docs=await allDocs(),n=S.period,rows=periodData(docs,d,n),tr=rows.filter(r=>r.tracked);
   const bw=await load('bw');bw.e=bw.e||[];const ins=await load('insights');
-  let h=localWarn()+'<section class="card"><div class="row"><span class="sp note">Patrones de tus días. Para ver un día puntual, usa el historial.</span><a class="btn sm" href="#historial">Historial</a></div></section><section class="card"><div class="seg">'+[7,14,30].map(k=>'<button data-act="per" data-d="'+k+'" aria-pressed="'+(n===k)+'">'+k+' días</button>').join('')+'</div><p class="note" style="margin:8px 0 0">Días con registro: '+tr.length+' de '+n+'.</p></section>';
+  let h=localWarn()+'<section class="card"><div class="row"><span class="sp note">Patrones de tus días. Para ver un día puntual, usa el historial.</span><a class="btn sm pri" href="#wrapped">Tu Wrapped</a><a class="btn sm" href="#historial">Historial</a></div></section><section class="card"><div class="seg">'+[7,14,30].map(k=>'<button data-act="per" data-d="'+k+'" aria-pressed="'+(n===k)+'">'+k+' días</button>').join('')+'</div><p class="note" style="margin:8px 0 0">Días con registro: '+tr.length+' de '+n+'.</p></section>';
   const T={done:0,moved:0,dropped:0,open:0,total:0},byList={manana:[0,0],tarde:[0,0],admin:[0,0]};
   tr.forEach(r=>{Object.keys(r.c).forEach(k=>T[k]+=r.c[k]);T.total+=r.total;r.items.forEach(x=>{byList[x.list][1]++;if(x.done)byList[x.list][0]++})});
   const hp=tr.length?Math.round(tr.reduce((a,r)=>a+r.hp,0)/tr.length*100):0;

@@ -226,3 +226,19 @@ body.xmas #deco{display:block;background:radial-gradient(circle at 10px 9px,#e23
 .load-msg{padding:60px 0;text-align:center;color:var(--mute)}
 @media (prefers-reduced-motion:no-preference){.tt li.now{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{from{box-shadow:0 0 0 0 transparent}to{box-shadow:0 0 0 3px var(--accbg)}}}
 @media(max-width:380px){.set{grid-template-columns:58px 76px minmax(0,1fr) 44px;gap:8px}.tt li{grid-template-columns:54px minmax(0,1fr) auto}.hb{grid-template-columns:minmax(0,1fr) 70px 44px}}
+
+/* Wrapped */
+.wrap-sl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin:0 0 4px;scrollbar-width:thin}
+.wcard{flex:0 0 min(88%,420px);min-height:330px;scroll-snap-align:center;border-radius:22px;padding:26px 22px 18px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.wcard .wk{font-size:13px;font-weight:700;letter-spacing:.3px;opacity:.85}
+.wcard .wn{font:800 clamp(38px,11vw,64px)/1.02 Archivo,Inter,sans-serif;margin:18px 0 12px;overflow-wrap:anywhere}
+.wcard .wl{font-size:18px;line-height:1.45;margin:0}
+.wcard .wc{font-size:15px;font-weight:600;margin:14px 0 0;padding-top:10px;border-top:1px solid currentColor;opacity:.9}
+.wcard .wpg{margin-top:auto;padding-top:14px;font-size:12px;opacity:.7}
+.wcard.w0{background:var(--ink);color:var(--bg)}
+.wcard.w1{background:var(--acc);color:#fff}
+.wcard.w2{background:var(--goldbg);color:var(--ink);border:2px solid var(--gold)}
+.wcard.w3{background:var(--accbg);color:var(--ink);border:2px dashed var(--acc)}
+.wcard.wfinal{background:linear-gradient(150deg,var(--acc),var(--gold));color:#fff}
+.wcard::after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:currentColor;opacity:.07}
+@media (prefers-reduced-motion:reduce){.wrap-sl{scroll-behavior:auto}}

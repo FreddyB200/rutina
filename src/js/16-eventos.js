@@ -125,6 +125,10 @@ document.addEventListener('click',async e=>{
     if(a==='export')txt=JSON.stringify(docs,null,2);else txt=Object.keys(docs).filter(k=>k.startsWith('day-')&&dayStats(k.slice(4),docs[k]).tracked).sort().map(k=>dayMarkdown(k.slice(4),docs[k])).join('\n\n---\n\n');
     try{await navigator.clipboard.writeText(txt);m.textContent='Copiado.'}catch(err){m.textContent='Tu navegador no dejó copiar.'}return}
   if(a==='bw'){const v=parseFloat(String($('#bwIn').value).replace(',','.'));if(!(v>25&&v<250))return;const bw=await load('bw');bw.e=(bw.e||[]).filter(x=>x.d!==ymd(d));bw.e.push({d:ymd(d),kg:Math.round(v*10)/10});bw.e.sort((x,y)=>x.d<y.d?-1:1);save('bw');render();return}
+  if(a==='wrper'){S.wrPer=b.dataset.p;render();return}
+  if(a==='wrnav'){const sc=document.querySelector('.wrap-sl');if(sc)sc.scrollBy({left:Number(b.dataset.d)*sc.clientWidth*0.9,behavior:'smooth'});return}
+  if(a==='wrai'){wrAI();return}
+  if(a==='wrcopy'){const m=$('#wrmsg');try{await navigator.clipboard.writeText('Mi Wrapped de productividad\n'+S.wrText);m.textContent='Copiado.'}catch(e){m.textContent='No se pudo copiar aquí.'}return}
   if(a==='rday'){S.rDay=Number(b.dataset.i);render();return}
   if(a==='radd'){const w=S.rDay!=null?S.rDay:d.getDay(),bl=routineDay(w),last=bl.length?bl[bl.length-1][1]:'09:00';const st0=mins(toHM(last)||'09:00');bl.push([fromM(Math.min(st0,1410)),fromM(Math.min(st0+30,1439)),'Nuevo bloque','rit',null]);save('routine');render();return}
   if(a==='rdel'){const w=S.rDay!=null?S.rDay:d.getDay(),bl=routineDay(w),[it]=bl.splice(Number(b.dataset.i),1);save('routine');render();toast('Quitado: '+it[2],async()=>{routineDay(w).splice(Number(b.dataset.i),0,it);save('routine');render()});return}
