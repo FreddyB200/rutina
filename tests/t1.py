@@ -1,0 +1,70 @@
+import os
+HERE=os.path.dirname(os.path.abspath(__file__))
+ROOT=os.environ.get('TARGET',os.path.join(os.path.dirname(HERE),'dist'))
+OUT=os.environ.get('OUT','/tmp/rutina-shots');os.makedirs(OUT,exist_ok=True)
+import asyncio, json
+from playwright.async_api import async_playwright
+M=open(HERE+'/mock.js').read()
+B='data/users/u_test/'
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch()
+    ctx=await b.new_context(viewport={'width':390,'height':844},timezone_id='America/Lima')
+    pg=await ctx.new_page();errs=[]
+    pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e)))
+    pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' else None)
+    await pg.route('**/fonts.*/**',lambda r:r.abort())
+    await pg.add_init_script(M)
+    await pg.clock.install(time="2026-12-01T22:00:00-05:00")
+    await pg.goto('file://'+ROOT+'/index.html#plan'); await pg.wait_for_timeout(1200)
+    st=lambda: pg.evaluate("JSON.stringify(window.__store)")
+    async def plan(): s=json.loads(await st()); return s[B+'day-2026-12-02']['plan']
+    def show(pl): return {k:[(x['t'][:30],x.get('frog',False),x.get('est')) for x in pl[k] if x.get('t')] for k in ['manana','tarde','admin']}
+    await pg.screenshot(path=''+OUT+'/1plan.png',full_page=True)
+    print('PREVIEW manana li:', await pg.locator('ul.pv').first.locator('li').count())
+    await pg.click('[data-act=pedit]'); await pg.wait_for_timeout(500)
+    print('EDIT inputs per list:', [await pg.locator(f'input[data-act=pt][data-l={l}]').count() for l in ['manana','tarde','admin']])
+    await pg.screenshot(path=''+OUT+'/2edit.png',full_page=True)
+    await pg.click('[data-act=pdone] >> nth=0'); await pg.wait_for_timeout(500)
+    # borrar "Organizar la oficina"
+    await pg.click('[data-act=popt][data-id="yxhv33iy"]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-act=pdel][data-id="yxhv33iy"]'); await pg.wait_for_timeout(500)
+    print('AFTER DEL', show(await plan()))
+    # hacer rana al curso (en tarde)
+    await pg.click('[data-act=popt][data-id="1gfkhzak"]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-act=pfrog][data-id="1gfkhzak"]'); await pg.wait_for_timeout(500)
+    print('AFTER FROG', show(await plan()))
+    # acomodar lo nuevo
+    await pg.fill('#dump','Llamar al técnico del PC\nPagar la luz\nOrganizar la oficina')
+    await pg.click('[data-act=ai]'); await pg.wait_for_timeout(800)
+    print('AFTER AI', show(await plan()), '|', await pg.locator('#aimsg').inner_text())
+    await pg.click('[data-act=ai]'); await pg.wait_for_timeout(600)
+    print('AI AGAIN msg:', await pg.locator('#aimsg').inner_text())
+    await pg.click('[data-act=aifull]'); await pg.wait_for_timeout(800)
+    pl=await plan();print('AFTER FULL', show(pl)); allt=[x['t'] for k in ['manana','tarde','admin'] for x in pl[k] if x.get('t')]; print('DUPES', len(allt)-len(set(allt)), 'soltar', pl['soltar'])
+    await pg.fill('#padd','Comprar regalo'); await pg.select_option('#paddL','admin'); await pg.fill('#paddE','0.5'); await pg.press('#padd','Enter'); await pg.wait_for_timeout(500)
+    print('PADD', show(await plan())['admin'])
+    await pg.screenshot(path=''+OUT+'/3plan_after.png',full_page=True)
+    # agenda
+    await pg.evaluate("location.hash='#agenda'"); await pg.wait_for_timeout(800)
+    await pg.screenshot(path=''+OUT+'/4agenda.png',full_page=True)
+    await pg.fill('#lkT','Refinamiento'); await pg.fill('#lkS','10:00'); await pg.fill('#lkE','11:30'); await pg.click('[data-act=lkadd]'); await pg.wait_for_timeout(600)
+    print('LOCKS', json.loads(await st()).get(B+'locks'))
+    await pg.screenshot(path=''+OUT+'/5agenda_lock.png',full_page=True)
+    print('AGENDA TEXT\n', (await pg.locator('ol.tl').inner_text())[:1500])
+    # bandeja
+    await pg.evaluate("location.hash='#bandeja'"); await pg.wait_for_timeout(800)
+    await pg.click('[data-act=dist]'); await pg.wait_for_timeout(800)
+    await pg.screenshot(path=''+OUT+'/6prop.png',full_page=True)
+    await pg.click('[data-act=propok]'); await pg.wait_for_timeout(800)
+    s=json.loads(await st());print('INBOX', [(x['t'][:25],x.get('kind'),x.get('cat'),x.get('desde')) for x in s[B+'inbox']['items']])
+    print('DEC3', s.get(B+'day-2026-12-03'))
+    await pg.click('[data-act=mail]'); await pg.wait_for_timeout(800)
+    print('MCP', await pg.evaluate("JSON.stringify(window.__mcp)"))
+    await pg.screenshot(path=''+OUT+'/7mail.png',full_page=True)
+    await pg.click('[data-act=mailok]'); await pg.wait_for_timeout(800)
+    s=json.loads(await st());print('INBOX2', [(x['t'][:25],x.get('kind'),x.get('src')) for x in s[B+'inbox']['items']], s[B+'inbox'].get('mailSeen'))
+    await pg.click('[data-act=icatf][data-c=Casa]'); await pg.wait_for_timeout(400)
+    await pg.screenshot(path=''+OUT+'/8bandeja.png',full_page=True)
+    print('errors',errs)
+asyncio.run(main())

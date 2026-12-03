@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rutina</title>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications","menu-bar","full-access"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div><div id="deco" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top">
+    <div><h1 id="ttl">Rutina</h1><div class="sub" id="subttl">Cargando tu día…</div></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none"><a href="#ajustes" class="btn sm ghost" style="min-height:36px">Ajustes</a><div class="sync" id="sync" aria-live="polite"></div></div>
+  </div>
+  <main id="view"><div class="load-msg">Cargando…</div></main>
+</div>
+<div class="float hidden" id="rest"><div class="in"><span class="num" id="restN">0:00</span><span class="sp" id="restL">Descanso</span><button class="btn sm" data-act="rest15">+15 s</button><button class="btn sm" data-act="restx">Listo</button></div></div>
+<div class="float hidden" id="timer" aria-live="polite"><div class="in"></div></div>
+<div class="float toast hidden" id="toast"><div class="in"><span class="sp" id="toastT"></span><button class="btn sm" data-act="undo">Deshacer</button></div></div>
+<nav class="tabs" aria-label="Secciones"><div class="in">
+  <a href="#ahora">Ahora</a><a href="#hoy">Hoy</a><a href="#agenda">Agenda</a><a href="#bandeja">Bandeja</a><a href="#plan">Plan</a><a href="#entreno">Entreno</a><a href="#analisis">Análisis</a>
+</div></nav>
+<script src="js/01-base.js"></script>
+<script src="js/02-vistas.js"></script>
+<script src="js/03-ahora.js"></script>
+<script src="js/04-hoy.js"></script>
+<script src="js/05-coach.js"></script>
+<script src="js/06-entreno.js"></script>
+<script src="js/07-plan.js"></script>
+<script src="js/08-historial.js"></script>
+<script src="js/09-analisis.js"></script>
+<script src="js/10-ajustes.js"></script>
+<script src="js/11-pomodoro.js"></script>
+<script src="js/12-bandeja.js"></script>
+<script src="js/13-agenda.js"></script>
+<script src="js/14-screenink.js"></script>
+<script src="js/15-mac.js"></script>
+<script src="js/16-eventos.js"></script>
+<script src="js/17-arranque.js"></script>
+</body>
+</html>
